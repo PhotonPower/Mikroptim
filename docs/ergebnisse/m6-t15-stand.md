@@ -31,3 +31,14 @@ Vorläufige Befunde:
 1. Bewertung (GPU, wenige Minuten): `python tools/m6t14_tabelle.py Z1S_c0a=docs/ergebnisse/m6-t15/Z1S/c0_apertur_z2r_s2.json Z1S_c1f=docs/ergebnisse/m6-t15/Z1S/c1_feld_z2r_s2.json F3ZS_c0a=docs/ergebnisse/m6-t15/F3ZS/c0_apertur_z2r_s2.json F3ZS_c1f=docs/ergebnisse/m6-t15/F3ZS/c1_feld_z2r_s2.json --out C:/mko/t15/tab --gpu --exe C:/mko/t15/bin/mikroptim.exe --json docs/ergebnisse/m6-t15/m6t15_tabelle.json`
 2. Optional Fortsetzung der Zyklen ab `c1_feld_z2r_s2.json` mit `C:\mko\t15\run.sh` (neuer `--out`), ggf. Vergleichslauf mit `--apertur-rms-grenze aus` (nur Rückbau-Regeln).
 3. Bericht `docs/ergebnisse/m6-t15.md`, Verzeichnisse mit `--archiv` verkleinern, PR-Beschreibung mit Abnahmekriterien ergänzen.
+
+## Pause (2026-12-01)
+
+Arbeit pausiert. Laufprotokolle, Startskript (`run.sh`) und Hilfsskripte liegen in `docs/ergebnisse/m6-t15/logs/`.
+
+Offene Fragen an den Maintainer mit Vorschlag des Koordinators:
+
+1. Aperturgrenze 0,1 Wellen sperrt die Öffnung an beiden Startsystemen sofort. Vorschlag: Grenze relativ zum Startwert der Stufe (größter Tupel-RMS darf z. B. um höchstens 20 % steigen).
+2. Relative Rückbauregel auch am Elementbudget innerhalb der Stufenläufe? Vorschlag: ja.
+
+Danach: Bewertung der `c*_z2r_s2.json` mit `tools/m6t14_tabelle.py`, Bericht `docs/ergebnisse/m6-t15.md`, PR-Beschreibung, Merge.
